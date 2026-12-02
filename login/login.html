@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        if (location.hash.indexOf("access_token=") !== -1) {
+            location.replace("../Home/home.html" + location.hash);
+        }
+    </script>
+    <title>CTFLY GAMING CAFE</title>
+    <link rel = "icon" href = "../Image/logo.svg" type = image/svg+xml>
+    <link rel = "stylesheet"  href = "login.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="login.js" defer></script>
+</head>
+<body>
+    <div class="page">
+     <div class="login-side">
+        <header>
+            <div class="logo">
+                <img src ="../Image/logo.svg" alt="CTFLY CAFE LOGO" draggable="false">
+                <p class="wordmark">
+                    CTFLY<span> GAMING CAFE</span>
+                </p>
+            </div>
+        </header>
+     <div class="login-container">
+        <main>
+            <section class="welcome-section">
+                <h1>Welcome Back!</h1>
+                <p class="subtitle">
+                    Log in to CTFLY to continue.
+                </p>
+            </section>
+
+            <form id="login-form">
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    
+                    <div class="password-container">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button type="button" id="togglePassword" title="Show password">
+                        <img src="../Image/Visible Eye Icons.png" id="eye-icon" alt="Toggle password visibility" draggable="false">
+                    </button>
+                
+                    </div>
+
+                    <p id="login-message" class="login-message" role="alert"></p>
+
+                    <a href="../forgot-password/forgot.html" class="forgot-password">
+                        Forgot password?
+                    </a>
+                </div>
+
+                <button type="submit" class="login-button">
+                    Log in
+                </button>
+
+            </form>
+
+            <div class="divider">OR</div>
+
+           <div class="social-buttons">
+            <a href="#" id="google-login">
+                <img src="../Image/google.svg" alt="Google Icon" draggable="false">
+                Log in with Google
+            </a>
+           </div>
+
+           <form id="google-profile" hidden>
+                <div class="form-group" id="google-username-group">
+                    <label for="google-username">Username</label>
+                    <input id="google-username" name="username" autocomplete="username" placeholder="Choose a username">
+                </div>
+                <div class="form-group" id="google-phone-group">
+                    <label for="google-phone">Phone number</label>
+                    <input id="google-phone" name="phone" type="tel" autocomplete="tel" placeholder="Enter your phone number">
+                </div>
+                <button type="submit" class="login-button">Save and continue</button>
+           </form>
+
+        </main>
+
+        <footer>
+            Don't have an account?
+            <a href="../register/register.html">  Sign up</a>
+        </footer>
+
+    </div>
+     </div>
+
+        <section class="side-visual" aria-label="CTFLY">
+            <div class="showcase">
+                <div class="showcase-copy">
+                    <h2>Ready to play?<span>Sign in and join your squad.</span></h2> 
+                    <a class="join" href="../register/register.html">
+                        <span class="join-pointer" aria-hidden="true"></span>
+                        Join Now
+                    </a>
+                </div>
+                <svg class="scene" viewBox="0 0 421 680" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Iridescent robot on a pedestal">
+                    <defs>
+                        <radialGradient id="floor-glow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#e98ae0" stop-opacity="0.55"/>
+                            <stop offset="55%" stop-color="#6a1a78" stop-opacity="0.28"/>
+                            <stop offset="100%" stop-color="#6a1a78" stop-opacity="0"/>
+                        </radialGradient>
+                        <filter id="dot-glow" x="-80%" y="-80%" width="260%" height="260%">
+                            <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <text class="ghost-3d" x="210.5" y="530" text-anchor="middle">3D</text>
+                    <ellipse cx="210.5" cy="640" rx="190" ry="40" fill="url(#floor-glow)"/>
+                    <path class="orbit-back" d="M50.5 590 A160 32 0 0 1 370.5 590"/>
+                    <image
+                        href="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/3fd6651e-dc6b-4339-a93a-fb627c0109e0.png"
+                        x="95.5"
+                        y="92.5"
+                        width="230"
+                        height="527.5"
+                    />
+                    <path class="orbit-front" d="M370.5 590 A160 32 0 0 1 50.5 590"/>
+                    <circle class="orbit-dot" cx="210.5" cy="622" r="5" filter="url(#dot-glow)"/>
+                </svg>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

@@ -1,0 +1,199 @@
+body.club {
+    background-color: hsl(30, 9%, 7%);
+}
+
+body.club main {
+    padding-top: 36px;
+    padding-bottom: 72px;
+}
+
+body.club .page-intro h1 {
+    max-width: 12ch;
+    font-size: clamp(44px, 5vw, 64px);
+}
+
+body.club .page-intro {
+    padding-bottom: 8px;
+}
+
+.note {
+    padding: 8px 8vw 0;
+}
+
+.note form {
+    width: min(100%, 560px);
+}
+
+.pick {
+    margin-top: 28px;
+    padding: 0;
+}
+
+.pick legend {
+    margin-bottom: 14px;
+    padding: 0;
+    color: #f6f3ec;
+    font-family: "Darker Grotesque", Arial, sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+.picks,
+.scores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 28px;
+}
+
+.pick-word,
+.score {
+    position: relative;
+    cursor: pointer;
+}
+
+.pick-word input,
+.score input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+}
+
+.pick-word span,
+.score span {
+    display: inline-block;
+    padding-bottom: 6px;
+    border-bottom: 4px solid transparent;
+    color: rgba(246, 243, 236, 0.45);
+    font-family: "Darker Grotesque", Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+.pick-word span {
+    font-size: 28px;
+}
+
+.score span {
+    min-width: 28px;
+    font-size: 40px;
+    text-align: center;
+}
+
+.pick-word input:checked + span,
+.score input:checked + span {
+    border-bottom-color: #f6f3ec;
+    color: #f6f3ec;
+}
+
+.pick-word input:focus-visible + span,
+.score input:focus-visible + span {
+    outline: 2px solid #c45bea;
+    outline-offset: 4px;
+}
+
+body.club .note .field {
+    margin-top: 18px;
+}
+
+body.club .note .field input,
+body.club .note .field textarea {
+    border: 1px solid rgba(246, 243, 236, 0.4);
+    border-radius: 0;
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+    color: #f6f3ec;
+}
+
+body.club .note .field input:focus,
+body.club .note .field input:focus-visible,
+body.club .note .field textarea:focus,
+body.club .note .field textarea:focus-visible {
+    outline: none;
+    border-color: rgba(246, 243, 236, 0.4);
+    box-shadow: none;
+}
+
+body.club .note .muted,
+body.club .note .notice,
+body.club #my-feedback .muted,
+body.club #my-feedback .notice {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.note .button {
+    margin-top: 18px;
+}
+
+#feedback-done[hidden],
+#feedback-hint[hidden],
+#my-feedback[hidden] {
+    display: none;
+}
+
+#my-feedback {
+    padding: 36px 8vw 0;
+}
+
+#my-feedback h2 {
+    margin: 0;
+    color: #f6f3ec;
+    font-family: "Darker Grotesque", Arial, sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+#my-feedback > p {
+    max-width: 36ch;
+    margin: 8px 0 0;
+    color: rgba(246, 243, 236, 0.72);
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+#feedback-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 760px;
+    margin-top: 18px;
+}
+
+.sent-note {
+    padding: 18px 20px 16px;
+    border: 1px solid rgba(246, 243, 236, 0.4);
+}
+
+.sent-note h3 {
+    margin: 4px 0 0;
+    color: #f6f3ec;
+    font-family: "Darker Grotesque", Arial, sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+.sent-meta,
+.sent-when {
+    margin: 0;
+    color: rgba(246, 243, 236, 0.62);
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.sent-body {
+    max-width: 46ch;
+    margin: 8px 0;
+    color: #f6f3ec;
+    font-size: 17px;
+    line-height: 1.45;
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../Image/logo.svg" type="image/svg+xml">
+    <title>Cafe · CTFLY</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap">
+    <link rel="stylesheet" href="../css/site.css">
+    <link rel="stylesheet" href="cafe.css">
+</head>
+<body class="club">
+    <header>
+        <div class="header-start">
+            <a class="logo" href="../Home/home.html">
+                <img src="../Image/logo.svg" alt="CTFLY CAFE LOGO" draggable="false">
+                <p class="wordmark">CTFLY<span> GAMING CAFE</span></p>
+            </a>
+            <nav aria-label="Categories">
+                <a href="../Home/home.html">Home</a>
+                <a href="../booking/booking.html">Booking &amp; Pricing</a>
+                <a href="cafe.html" aria-current="page">Cafe</a>
+                <a href="../event/event.html">Event</a>
+            </nav>
+        </div>
+        <div class="header-end">
+            <button type="button" class="order-cart" id="paybar" aria-haspopup="dialog" aria-controls="order-sheet" aria-label="Order cart, empty">
+                <svg class="order-cart-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                <span class="order-cart-badge" id="cart-count" hidden>0</span>
+            </button>
+            <div class="account">
+            <button type="button" class="avatar" id="account-button" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu">
+                <span id="account-initials">CT</span>
+            </button>
+            <div class="account-menu" id="account-menu" role="menu" hidden>
+                <p class="account-email" id="account-email">Your account</p>
+                <a href="../account/account.html" role="menuitem">
+                    <svg class="icon-solid" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 20.5a8 8 0 0 1 16 0z"/></svg>
+                    Account
+                </a>
+                <a href="../bookings/bookings.html#receipts" role="menuitem">
+                    <svg class="icon-outline" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg>
+                    History
+                </a>
+                <a href="../settings/settings.html" role="menuitem">
+                    <svg class="icon-outline" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    Settings
+                </a>
+                <a href="../feedback/feedback.html" role="menuitem">
+                    <svg class="icon-outline" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8"/><path d="M8 12h5"/></svg>
+                    Feedback
+                </a>
+                <div class="menu-divider"></div>
+                <a href="../login/login.html" id="logout-link" role="menuitem">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M3 12h10"/><path d="M9 8l4 4-4 4"/></svg>
+                    Log out
+                </a>
+            </div>
+        </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="top-area">
+            <section class="page-intro">
+                <h1>Play hungry? Never</h1>
+            </section>
+
+            <label class="field">
+                <span>Search drinks and bites</span>
+                <span class="search-box">
+                    <input id="search" type="search" placeholder="Search the menu">
+                    <button type="button" class="search-clear" id="search-clear" hidden aria-label="Clear search">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4 4 12"/></svg>
+                    </button>
+                </span>
+            </label>
+
+            <div class="filters" id="menu-filters" role="group" aria-label="Menu category">
+                <button type="button" data-category="all" aria-pressed="true">All</button>
+            </div>
+        </div>
+
+        <div class="cards cards-menu" id="menu"></div>
+        <p class="muted" id="menu-empty">Loading the menu…</p>
+    </main>
+
+    <div class="order-sheet" id="order-sheet" hidden>
+        <div class="order-sheet-backdrop" data-close-order></div>
+        <div class="order-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="order-sheet-title">
+            <button type="button" class="order-sheet-close" data-close-order aria-label="Close order">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4 4 12"/></svg>
+            </button>
+            <p class="order-sheet-kicker">Your order</p>
+            <h2 id="order-sheet-title">At the counter</h2>
+            <p class="order-sheet-lead">Build your order here, then pay when you're ready.</p>
+            <div class="order-sheet-lines" id="order-lines"></div>
+            <div class="order-sheet-foot">
+                <div class="order-sheet-total">
+                    <span>Total</span>
+                    <strong id="order-total">RM 0.00</strong>
+                </div>
+                <button type="button" class="order-sheet-done" id="order-done">Proceed to payment</button>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/nav.js"></script>
+    <script src="../js/club.js"></script>
+    <script src="cafe.js"></script>
+</body>
+</html>

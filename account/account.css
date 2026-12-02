@@ -1,0 +1,197 @@
+body.club {
+    background-color: hsl(30, 9%, 7%);
+}
+
+body.club main {
+    padding-top: 36px;
+    padding-bottom: 72px;
+}
+
+body.club .page-intro h1 {
+    max-width: 12ch;
+    font-size: clamp(44px, 5vw, 64px);
+}
+
+body.club .page-intro {
+    padding-bottom: 8px;
+}
+
+.pass {
+    margin: 12px 8vw 0;
+    max-width: 520px;
+    padding: 28px 28px 32px;
+    background: hsl(0, 0%, 20%);
+    color: #f6f3ec;
+}
+
+.pass h2,
+.pass p,
+body.club .pass .text-link,
+body.club .pass .text-link:hover {
+    color: #f6f3ec;
+}
+
+.pass h2 {
+    margin: 0;
+    font-family: "Darker Grotesque", Arial, sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+}
+
+.pass #tier {
+    margin: 8px 0 0;
+    font-size: 17px;
+    line-height: 1.3;
+}
+
+.pass-points {
+    margin: 22px 0 0;
+    font-family: "Darker Grotesque", Arial, sans-serif;
+    font-size: clamp(80px, 10vw, 112px);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 0.8;
+}
+
+.pass-unit {
+    margin: 8px 0 0;
+    font-size: 17px;
+    line-height: 1.3;
+}
+
+body.club .pass .meter {
+    max-width: 240px;
+    margin-top: 22px;
+    background: rgba(246, 243, 236, 0.2);
+}
+
+body.club .pass .meter span {
+    background: #f6f3ec;
+}
+
+.pass #tier-note,
+.pass > p:last-of-type {
+    max-width: 36ch;
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 1.45;
+}
+
+.pass > p:last-of-type {
+    color: rgba(246, 243, 236, 0.72);
+}
+
+.pass .text-link {
+    display: inline-block;
+    margin-top: 18px;
+}
+
+.rewards-block,
+#voucher-section {
+    padding: 36px 8vw 0;
+}
+
+.rewards-block h2,
+#voucher-section h2 {
+    margin: 0;
+    color: #f6f3ec;
+    font-family: "Darker Grotesque", Arial, sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+#voucher-section > p {
+    max-width: 36ch;
+    margin: 8px 0 0;
+    color: rgba(246, 243, 236, 0.72);
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+#voucher-section[hidden] {
+    display: none;
+}
+
+.reward {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 24px;
+    row-gap: 4px;
+    align-items: start;
+    max-width: 640px;
+    padding: 26px 0 8px;
+}
+
+.reward h3 {
+    margin: 0;
+    color: #f6f3ec;
+    font-family: "Darker Grotesque", Arial, sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+.reward-cost,
+.reward-left {
+    margin: 0;
+    color: rgba(246, 243, 236, 0.72);
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.reward-cost {
+    grid-column: 1;
+    margin-top: 6px;
+    color: #f6f3ec;
+}
+
+.reward .button {
+    grid-column: 1;
+    justify-self: start;
+    margin-top: 14px;
+}
+
+#vouchers {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.slip h3 {
+    margin: 0;
+    color: #f6f3ec;
+    font-family: "Darker Grotesque", Arial, sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+.slip-code,
+.slip-when {
+    margin: 6px 0 0;
+    color: rgba(246, 243, 236, 0.72);
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.slip-code {
+    color: #f6f3ec;
+}
+
+@media (max-width: 760px) {
+    .pass {
+        margin-right: 8vw;
+        padding: 22px 20px 26px;
+    }
+
+    .reward {
+        grid-template-columns: 1fr;
+    }
+}

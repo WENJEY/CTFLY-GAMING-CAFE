@@ -1,0 +1,573 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    background-color: #000;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+}
+
+::selection {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.page {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background: #000;
+    padding: 0.5rem;
+    transition: all 500ms ease;
+}
+
+.hero {
+    display: none;
+}
+
+.hero-content > * {
+    opacity: 0;
+    animation: rise 0.5s ease forwards;
+}
+
+.hero-content > *:nth-child(1) { animation-delay: 0.2s; }
+.hero-content > *:nth-child(2) { animation-delay: 0.35s; }
+.hero-content > *:nth-child(3) { animation-delay: 0.5s; }
+.hero-content > *:nth-child(4) { animation-delay: 0.65s; }
+.hero-content > *:nth-child(5) { animation-delay: 0.8s; }
+.hero-content > *:nth-child(6) { animation-delay: 0.95s; }
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.panel-header.rise-in {
+    animation: rise 0.5s ease both;
+}
+
+.step-panel.rise-in {
+    animation: rise 0.5s ease 0.15s both;
+}
+
+.form-actions.rise-in {
+    animation: rise 0.5s ease 0.3s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .panel-header.rise-in,
+    .step-panel.rise-in,
+    .form-actions.rise-in,
+    .panel,
+    .hero-content > * {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.panel {
+    opacity: 0;
+    animation: fade 0.8s ease-out forwards;
+}
+
+@keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.form-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1rem;
+    overflow-y: auto;
+}
+
+.panel {
+    width: 100%;
+    max-width: 36rem;
+}
+
+.panel-header {
+    margin-bottom: 2.5rem;
+}
+
+.step-count {
+    margin-bottom: 0.75rem;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.875rem;
+}
+
+.panel-header h1 {
+    font-size: 1.875rem;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+}
+
+.panel-header p {
+    margin-top: 0.5rem;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.875rem;
+}
+
+.field-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.field label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #fff;
+}
+
+.field input {
+    width: 100%;
+    height: 2.75rem;
+    padding: 0 1rem;
+    border: none;
+    border-radius: 0.75rem;
+    background: #1a1a1a;
+    color: #fff;
+    font: inherit;
+    font-size: 0.875rem;
+}
+
+.field input::placeholder {
+    color: rgba(255, 255, 255, 0.2);
+}
+
+.field input:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+.field input:-webkit-autofill,
+.field input:-webkit-autofill:hover,
+.field input:-webkit-autofill:active,
+.field input:autofill {
+    -webkit-text-fill-color: #fff;
+    caret-color: #fff;
+    box-shadow: 0 0 0 1000px #1a1a1a inset;
+    transition: background-color 99999s ease-out;
+}
+
+.field input:-webkit-autofill:focus,
+.field input:autofill:focus {
+    -webkit-text-fill-color: #fff;
+    caret-color: #fff;
+    box-shadow:
+        0 0 0 2px rgba(255, 255, 255, 0.2),
+        0 0 0 1000px #1a1a1a inset;
+}
+
+.password-field {
+    position: relative;
+    display :flex;
+}
+
+.password-field input {
+    padding-right: 3rem;
+}
+
+.password-field button {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    width : 20px;
+    height : 20px;
+    transform: translateY(-50%);
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 0;
+    appearance: none;
+    box-shadow: none;
+    cursor: pointer;
+}
+.password-field img{
+    width: 20px;
+    height: 20px;
+    display: block;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.hint {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* Error sits directly under its field */
+.field-error {
+    color: #ff5c5c;
+    font-size: 0.75rem;
+}
+
+.field-error:empty {
+    display: none;
+}
+
+.form-message {
+    min-height: 1.25rem;
+    color: red;
+    font-size: 0.875rem;
+}
+
+.form,
+.step-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.form-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.form-actions .submit {
+    flex: 1;
+    margin-top: 0;
+}
+
+.back {
+    height: 3.5rem;
+    padding: 0 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0.75rem;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.back:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.back:focus-visible,
+.submit:focus-visible,
+.password-field button:focus-visible,
+.field input:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.submit {
+    width: 100%;
+    height: 3.5rem;
+    margin-top: 0.5rem;
+    border: none;
+    border-radius: 0.75rem;
+    background: #fff;
+    color: #000;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.submit:hover {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.submit:active {
+    transform: scale(0.98);
+}
+
+.member {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.member a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.member a:hover {
+    text-decoration: underline;
+}
+
+/* Six-digit code and the resend link */
+.code-row {
+    display: flex;
+    width: 100%;
+    gap: 1.25rem;
+}
+
+.code-box {
+    flex: 1 1 0;
+    width: 100%;
+    min-width: 0;
+    height: 4rem;
+    border: none;
+    border-radius: 0.75rem;
+    background: #1a1a1a;
+    color: #fff;
+    font: inherit;
+    font-size: 1.35rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.code-box:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+.resend {
+    text-align: center;
+}
+
+.resend button {
+    border: none;
+    background: none;
+    color: #fff;
+    font: inherit;
+    font-size: 0.875rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.resend button:disabled {
+    color: rgba(255, 255, 255, 0.4);
+    text-decoration: none;
+    cursor: default;
+}
+
+.verified h2 {
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+.verified p {
+    margin-top: 0.5rem;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 0.875rem;
+}
+
+.verified a {
+    display: inline-block;
+    margin-top: 1.25rem;
+    color: #fff;
+}
+
+.success-window {
+    width: min(22rem, calc(100% - 2rem));
+    margin: auto;
+    padding: 1.75rem;
+    border: none;
+    border-radius: 0.75rem;
+    background: #1a1a1a;
+    color: #fff;
+}
+
+.success-window::backdrop {
+    background: rgba(0, 0, 0, 0.72);
+}
+
+.success-window h2 {
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+.success-window p {
+    margin-top: 0.5rem;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 0.875rem;
+}
+
+.success-window .submit {
+    margin-top: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .form-column {
+        padding-left: 3rem;
+        padding-right: 3rem;
+    }
+
+    .field-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .page {
+        height: 100vh;
+        overflow: hidden;
+        padding: 1rem;
+    }
+
+    .hero {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        width: 52%;
+        height: 100%;
+        padding: 0 3rem 3rem;
+        overflow: hidden;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        pointer-events: none;
+        border-radius: 70px;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        max-width: 20rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.15rem;
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 1.25rem;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+    }
+
+    .heading h2 {
+        font-size: 2.25rem;
+        font-weight: 500;
+        letter-spacing: -0.025em;
+        white-space: nowrap;
+    }
+
+    .heading p {
+        margin-top: 0.75rem;
+        padding: 0 1rem;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.875rem;
+        line-height: 1.625;
+    }
+
+    .step {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        width: 100%;
+        padding: 0.7rem 0.9rem;
+        border-radius: 0.9rem;
+        font-size: 0.875rem;
+    }
+
+    .step.active {
+        background: #fff;
+        color: #000;
+        border: 1px solid #fff;
+    }
+
+    .step.inactive {
+        background: #1a1a1a;
+        color: #fff;
+        border: none;
+    }
+
+    .step-num {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        flex-shrink: 0;
+    }
+
+    .step.active .step-num {
+        background: #000;
+        color: #fff;
+    }
+
+    .step.inactive .step-num {
+        background: rgba(255, 255, 255, 0.1);
+        color: rgba(255, 255, 255, 0.4);
+    }
+
+    .step.done .step-num {
+        color: #fff;
+    }
+
+    .form-column {
+        padding: 1.5rem 4rem;
+        overflow: hidden;
+    }
+
+    .panel-header {
+        margin-bottom: 1.5rem;
+    }
+
+    .panel-header {
+        position: relative;
+    }
+
+    /* Still available to screen readers when the sidebar shows the phases */
+    .step-count {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+}
+
+@media (min-width: 1280px) {
+    .form-column {
+        padding-left: 6rem;
+        padding-right: 6rem;
+    }
+}

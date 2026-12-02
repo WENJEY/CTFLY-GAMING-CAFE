@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../Image/logo.svg" type="image/svg+xml">
+    <title>Feedback · CTFLY</title>
+    <link rel="stylesheet" href="../css/site.css">
+    <link rel="stylesheet" href="feedback.css">
+</head>
+<body class="club">
+    <header>
+        <div class="header-start">
+            <a class="logo" href="../Home/home.html">
+                <img src="../Image/logo.svg" alt="CTFLY CAFE LOGO" draggable="false">
+                <p class="wordmark">CTFLY<span> GAMING CAFE</span></p>
+            </a>
+            <nav aria-label="Categories">
+                <a href="../Home/home.html">Home</a>
+                <a href="../booking/booking.html">Booking &amp; Pricing</a>
+                <a href="../cafe/cafe.html">Cafe</a>
+                <a href="../event/event.html">Event</a>
+            </nav>
+        </div>
+        <div class="header-end">
+            <button type="button" class="order-cart" id="paybar" aria-haspopup="dialog" aria-controls="order-sheet" aria-label="Order cart, empty">
+                <svg class="order-cart-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                <span class="order-cart-badge" id="cart-count" hidden>0</span>
+            </button>
+            <div class="account">
+            <button type="button" class="avatar" id="account-button" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu">
+                <span id="account-initials">CT</span>
+            </button>
+            <div class="account-menu" id="account-menu" role="menu" hidden>
+                <p class="account-email" id="account-email">Your account</p>
+                <a href="../account/account.html" role="menuitem">
+                    <svg class="icon-solid" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 20.5a8 8 0 0 1 16 0z"/></svg>
+                    Account
+                </a>
+                <a href="../bookings/bookings.html#receipts" role="menuitem">
+                    <svg class="icon-outline" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg>
+                    History
+                </a>
+                <a href="../settings/settings.html" role="menuitem">
+                    <svg class="icon-outline" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    Settings
+                </a>
+                <a href="feedback.html" role="menuitem" aria-current="page">
+                    <svg class="icon-outline" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8"/><path d="M8 12h5"/></svg>
+                    Feedback
+                </a>
+                <div class="menu-divider"></div>
+                <a href="../login/login.html" id="logout-link" role="menuitem">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M3 12h10"/><path d="M9 8l4 4-4 4"/></svg>
+                    Log out
+                </a>
+            </div>
+        </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-intro">
+            <h1>Feedback.</h1>
+            <p>Tell us what works and what we can improve.</p>
+        </section>
+
+        <section class="note">
+            <form id="feedback-form">
+                <fieldset class="pick">
+                    <legend>Category</legend>
+                    <div class="picks">
+                        <label class="pick-word">
+                            <input type="radio" name="category" value="Suggestion" checked>
+                            <span>Suggestion</span>
+                        </label>
+                        <label class="pick-word">
+                            <input type="radio" name="category" value="Issue">
+                            <span>Issue</span>
+                        </label>
+                        <label class="pick-word">
+                            <input type="radio" name="category" value="Other">
+                            <span>Other</span>
+                        </label>
+                    </div>
+                </fieldset>
+                <fieldset class="pick">
+                    <legend>Rating</legend>
+                    <div class="scores">
+                        <label class="score">
+                            <input type="radio" name="rating" value="5" checked>
+                            <span>5</span>
+                        </label>
+                        <label class="score">
+                            <input type="radio" name="rating" value="4">
+                            <span>4</span>
+                        </label>
+                        <label class="score">
+                            <input type="radio" name="rating" value="3">
+                            <span>3</span>
+                        </label>
+                        <label class="score">
+                            <input type="radio" name="rating" value="2">
+                            <span>2</span>
+                        </label>
+                        <label class="score">
+                            <input type="radio" name="rating" value="1">
+                            <span>1</span>
+                        </label>
+                    </div>
+                </fieldset>
+                <label class="field">
+                    <span>Feedback title</span>
+                    <input name="title" maxlength="120" required>
+                </label>
+                <label class="field">
+                    <span>Your feedback</span>
+                    <textarea name="body" maxlength="2000" required></textarea>
+                </label>
+                <p class="muted" id="count">0 / 2000</p>
+                <p class="muted">Your name and feedback will be visible to staff.</p>
+                <button class="button" type="submit">Send feedback</button>
+                <p class="muted" id="feedback-hint">Title: 3–120 characters. Feedback: 10–2000 characters.</p>
+                <p class="notice" id="feedback-done" hidden>Feedback sent.</p>
+            </form>
+        </section>
+
+        <section id="my-feedback" hidden>
+            <h2>My feedback</h2>
+            <p>See whether the team has reviewed your feedback.</p>
+            <div id="feedback-list"></div>
+        </section>
+    </main>
+    <script src="../js/nav.js"></script>
+    <script src="../js/club.js"></script>
+    <script src="feedback.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+body.club main {
+    padding-top: 0;
+}
+
+.top-area {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    width: 100%;
+    height: 400px;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding-top: 48px;
+    --top-photo: url("../Image/pc_bg.jpg");
+    background: #000;
+}
+
+.top-area::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.35) 46%, rgba(0, 0, 0, 0.12) 100%),
+        var(--top-photo);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.top-area > * {
+    position: relative;
+    z-index: 1;
+}
+
+.top-area.is-arriving::before,
+#catalog.is-arriving {
+    animation: fade 0.8s ease-out forwards;
+}
+
+.top-area.is-arriving .page-intro {
+    animation: type-up 0.8s ease 0.15s both;
+}
+
+@keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes type-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .top-area.is-arriving::before,
+    .top-area.is-arriving .page-intro,
+    #catalog.is-arriving {
+        animation: none;
+    }
+}
+
+.top-area[data-kind="all"] { --top-photo: url("../Image/bg.jpeg"); }
+.top-area[data-kind="vip"] { --top-photo: url("../Image/vip_bg.jpg"); }
+
+.top-area[data-kind="pool"] #floor-title,
+.top-area[data-kind="snooker"] #floor-title {
+    max-width: none;
+    white-space: nowrap;
+    font-size: clamp(28px, 4.4vw, 72px);
+}
+.top-area[data-kind="pool"] { --top-photo: url("../Image/pool_bg.jpg"); }
+.top-area[data-kind="snooker"] { --top-photo: url("../Image/snooker_bg.jpg"); }
+.top-area[data-kind="console"] { --top-photo: url("../Image/console_bg.jpg"); }
+.top-area[data-kind="racing"] { --top-photo: url("../Image/racing_bg.jpg"); }
+.top-area[data-kind="arcade"] { --top-photo: url("../Image/arcade_bg.jpg"); }
+.top-area[data-kind="gokart"] { --top-photo: url("../Image/gokart_bg.jpg"); }

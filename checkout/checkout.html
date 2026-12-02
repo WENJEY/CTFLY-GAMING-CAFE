@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../Image/logo.svg" type="image/svg+xml">
+    <title>Checkout · CTFLY</title>
+    <link rel="stylesheet" href="../css/site.css">
+    <link rel="stylesheet" href="checkout.css">
+</head>
+<body class="club">
+    <main class="till">
+        <div id="checkout-box">
+            <h1>Pay at the counter.</h1>
+            <p class="till-lead">Nothing is charged. The order stays on this browser.</p>
+            <p class="due" id="due">RM 0.00</p>
+            <div id="lines"></div>
+            <form id="pay-form">
+                <fieldset class="tender">
+                    <legend>How you'll pay</legend>
+                    <label><input type="radio" name="method" value="Touch ’n Go eWallet" required><span>Touch ’n Go eWallet</span></label>
+                    <label><input type="radio" name="method" value="Online banking (FPX)"><span>Online banking (FPX)</span></label>
+                    <label><input type="radio" name="method" value="Debit / credit card"><span>Debit / credit card</span></label>
+                </fieldset>
+                <button class="till-pay" type="submit">Pay now</button>
+            </form>
+        </div>
+        <div id="done" hidden>
+            <h1>Paid.</h1>
+            <p class="due" id="done-amount">RM 0.00</p>
+            <p id="done-method"></p>
+            <a class="till-link" href="../bookings/bookings.html#orders">See this order</a>
+        </div>
+    </main>
+    <script src="../js/nav.js"></script>
+    <script src="../js/club.js"></script>
+    <script src="checkout.js"></script>
+</body>
+</html>

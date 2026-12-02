@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTFLY Sign Up</title>
+    <link rel="icon" href="../Image/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="register.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="register.js" defer></script>
+</head>
+<body>
+    <main class="page">
+        <!-- Left panel: logo, heading, and the four phases -->
+        <section class="hero" aria-label="CTFLY">
+            <img src="../Image/image.png" alt="" draggable="false">
+
+            <div class="hero-content">
+                <div class="brand">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                    </svg>
+                    CTFLY
+                </div>
+
+                <div class="heading">
+                    <h2>Join CTFLY</h2>
+                    <p>Follow these 4 quick phases to activate your space.</p>
+                </div>
+
+                <div class="step active" data-step-marker="1">
+                    <span class="step-num" aria-hidden="true">1</span>
+                    Create your account
+                </div>
+                <div class="step inactive" data-step-marker="2">
+                    <span class="step-num" aria-hidden="true">2</span>
+                    Personal information
+                </div>
+                <div class="step inactive" data-step-marker="3">
+                    <span class="step-num" aria-hidden="true">3</span>
+                    Set your password
+                </div>
+                <div class="step inactive" data-step-marker="4">
+                    <span class="step-num" aria-hidden="true">4</span>
+                    Verify your email
+                </div>
+            </div>
+        </section>
+
+        <!-- Right side: one form, showing only the current step -->
+        <section class="form-column">
+            <div class="panel">
+                <header class="panel-header">
+                    <p class="step-count" id="step-count">Step 1 of 4</p>
+                    <h1 id="step-title">Create Your Account</h1>
+                    <p id="step-subtitle">Pick a username and enter your email to get started.</p>
+                </header>
+
+                <form class="form" id="register-form" novalidate>
+                    <div class="step-panel" data-step-panel="1">
+                        <div class="field">
+                            <label for="username">Username</label>
+                            <input id="username" name="username" type="text" placeholder="adalovelace" minlength="3" maxlength="30" autocomplete="username" required>
+                            <p class="hint">3 to 30 letters, numbers, or underscores.</p>
+                            <p class="field-error" id="username-error"></p>
+                        </div>
+                        <div class="field">
+                            <label for="email">Email</label>
+                            <input id="email" name="email" type="email" placeholder="name@email.com" autocomplete="email" required>
+                            <p class="field-error" id="email-error"></p>
+                        </div>
+                    </div>
+
+                    <div class="step-panel" data-step-panel="2" hidden>
+                        <div class="field-grid">
+                            <div class="field">
+                                <label for="first-name">First Name</label>
+                                <input id="first-name" name="first-name" type="text" placeholder="Ada" autocomplete="given-name" required>
+                                <p class="field-error" id="first-name-error"></p>
+                            </div>
+                            <div class="field">
+                                <label for="last-name">Last Name</label>
+                                <input id="last-name" name="last-name" type="text" placeholder="Lovelace" autocomplete="family-name" required>
+                                <p class="field-error" id="last-name-error"></p>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="phone-num">Phone Number</label>
+                            <input id="phone-num" name="phone-num" type="tel" placeholder="0123456789" autocomplete="tel" required>
+                            <p class="field-error" id="phone-error"></p>
+                        </div>
+                    </div>
+
+                    <div class="step-panel" data-step-panel="3" hidden>
+                        <div class="field">
+                            <label for="password">Password</label>
+                            <div class="password-field">
+                                <input id="password" name="password" type="password" placeholder="Enter your password" minlength="8" autocomplete="new-password" required>
+                                <button type="button" class="eye" id="togglePassword" title="Show password" aria-label="Show password">
+                                    <img src="../Image/Visible Eye Icons.png" id="eye-icon" alt="" draggable="false">
+                                </button>
+                            </div>
+                            <p class="hint">Requires at least 8 characters.</p>
+                            <p class="field-error" id="password-error"></p>
+                        </div>
+                        <div class="field">
+                            <label for="confirm-password">Confirm Password</label>
+                            <div class="password-field">
+                                <input id="confirm-password" name="confirm-password" type="password" placeholder="Enter your password" minlength="8" autocomplete="new-password" required>
+                                <button type="button" class="eye" id="toggleConfirm" title="Show password" aria-label="Show password">
+                                    <img src="../Image/Visible Eye Icons.png" id="eye-icon-confirm" alt="" draggable="false">
+                                </button>
+                            </div>
+                            <p class="field-error" id="confirm-error"></p>
+                        </div>
+                    </div>
+
+                    <div class="step-panel" data-step-panel="4" hidden>
+                        <div class="code-row" id="code-boxes">
+                            <input class="code-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1" autocomplete="one-time-code">
+                            <input class="code-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+                            <input class="code-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+                            <input class="code-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+                            <input class="code-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+                            <input class="code-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+                        </div>
+                        <p class="field-error" id="code-error"></p>
+                        <button type="button" class="submit" id="verify-step">Verify</button>
+                        <p class="resend">
+                            <button type="button" id="resend-code">Resend code</button>
+                        </p>
+                    </div>
+
+                    <p class="form-message" id="form-message" role="status"></p>
+                    <div class="form-actions" id="step-actions">
+                        <button type="button" class="back" id="back-step" hidden>Back</button>
+                        <button type="submit" class="submit" id="next-step">Next</button>
+                    </div>
+
+                </form>
+
+                <p class="member">Already have an account?<a href="../login/login.html">   Log in</a></p>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="success-window" id="success-dialog" aria-labelledby="success-title">
+        <h2 id="success-title">Registration successful</h2>
+        <p>Your account is ready.</p>
+        <button type="button" class="submit" id="confirm-success">Confirm</button>
+    </dialog>
+</body>
+</html>
